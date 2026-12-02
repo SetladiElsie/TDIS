@@ -1,0 +1,32 @@
+# Netlify Configuration for TDIS Frontend
+
+[build]
+  # Build command
+  command = "cd frontend && npm install && npm run build"
+  
+  # Output directory (what to publish)
+  publish = "frontend/build"
+  
+  # Base directory (optional)
+  base = ""
+
+[build.environment]
+  # Node version
+  NODE_VERSION = "18"
+  
+  # React App API URL - UPDATE THIS with your Render backend URL
+  REACT_APP_API_URL = "https://tdis.onrender.com/api"
+
+# Redirect all routes to index.html for React Router
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Optional: Custom headers for security
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
