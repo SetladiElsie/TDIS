@@ -5,10 +5,13 @@ Pipeline
 --------
 read file → normalise text → split into sections → extract each field
 from the most relevant section → return clean dict.
+
+Enhanced with AI extraction agent for improved accuracy.
 """
 
 import re
 import csv
+import os
 from PyPDF2 import PdfReader
 from docx import Document
 from openpyxl import load_workbook
@@ -176,9 +179,15 @@ def _split_sections(text: str) -> dict:
 
 # ── main entry point ───────────────────────────────────────────────────────────
 
-def process_document(filepath: str, file_type: str) -> dict:
+def process_document(filepath: str, file_type: str, use_ai: bool = True) -> dict:
     """
     Full pipeline: read → normalise → split sections → extract all fields.
+    
+    Args:
+        filepath: Path to document file
+        file_type: Type of file (pdf, docx, etc.)
+        use_ai: Whether to use AI enhancement (default: True if API key available)
+        
     Returns a dict with all field values (None / [] when not found).
     """
     raw      = extract_text_from_file(filepath, file_type)
@@ -188,7 +197,8 @@ def process_document(filepath: str, file_type: str) -> dict:
     contacts, email, phone = extract_contact_info(text)
     budget = extract_budget(text)
 
-    return {
+    # Traditional rule-based extraction
+    traditional_data = {
         'tender_id':            extract_tender_id(text),
         'tender_name':          extract_tender_name(text),
         'organization':         extract_organization(text),
@@ -209,4 +219,20 @@ def process_document(filepath: str, file_type: str) -> dict:
         'budget_amount':        budget.get('amount'),
         'budget_currency':      budget.get('currency'),
         'document_type':        'RFQ/RFP',
+        'ai_enhanced':          False,
     }
+    
+    # Enhance with AI if enabled
+    if use_ai and os.getenv('ENABLE_AI_EXTRACTION', 'false').lower() == 'true':
+        try:
+            from ai_extraction_agent import create_ai_agent
+            agent = create_ai_agent()
+            return agent.enhance_extraction(traditional_data, text)
+        except Exception as e:
+            # If AI fails, fall back to traditional
+            from logger import get_logger
+            logger = get_logger(__name__)
+            logger.warning(f"AI extraction failed, using traditional: {e}")
+            return traditional_data
+    
+    return traditional_data

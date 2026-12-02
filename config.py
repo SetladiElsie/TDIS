@@ -85,6 +85,11 @@ class Config:
     ENABLE_ASYNC = os.getenv('ENABLE_ASYNC', 'False').lower() == 'true'
     ENABLE_OCR = os.getenv('ENABLE_OCR', 'False').lower() == 'true'
     ENABLE_ML = os.getenv('ENABLE_ML', 'False').lower() == 'true'
+    ENABLE_AI_EXTRACTION = os.getenv('ENABLE_AI_EXTRACTION', 'False').lower() == 'true'
+
+    # ── AI / OpenAI ───────────────────────────────────────────────────────────
+    OPENAI_API_KEY = os.getenv('OPENAI_API_KEY')
+    OPENAI_MODEL = os.getenv('OPENAI_MODEL', 'gpt-4o-mini')  # Cost-effective model
 
     # ── Logging ───────────────────────────────────────────────────────────────
     LOG_LEVEL = os.getenv('LOG_LEVEL', 'INFO')
