@@ -121,12 +121,24 @@ Required fields (use null if not found):
   3. "Requirements" or "Specification Requirements" section
   4. "Terms of Reference" section
   Extract the FULL content as a detailed string, including all technical details, quantities, and requirements. Do NOT summarize.
-- mandatory_criteria: List of mandatory/compulsory requirements that bidders must meet (array of strings)
+- mandatory_criteria: Extract ALL mandatory/compulsory requirements from these sections (look for):
+  - "Mandatory Requirements" or "Compulsory Requirements" section
+  - "Minimum Requirements" or "Eligibility Criteria" section
+  - "Mandatory Documents" or "Compulsory Returnable Documents" section
+  - Any requirements marked as "MUST", "SHALL", "COMPULSORY", or "MANDATORY"
+  Extract as array of strings. Include ALL mandatory items - documents, qualifications, certifications, experience, compliance requirements, etc.
+  Example format: ["Valid tax clearance certificate", "Company registration (CK/CIPC)", "3 years experience in IT", "BBBEE Level 1-4"]
 - evaluation_criteria: How bids will be evaluated/scored (string with criteria and weightings if available)
 - pricing_schedule: Pricing structure, bill of quantities, or cost breakdown (string)
 - submission_format: How to submit the bid - format, documents required, delivery method (string)
-- deliverables: Expected deliverables or outputs (array of strings)
-- compulsory_documents: Required documents to submit with bid (array of strings)
+- deliverables: Expected deliverables, outputs, or items to be supplied (array of strings)
+  Look for sections like: "Deliverables", "Expected Outputs", "Items to Supply", "Bill of Quantities"
+  Include quantities if specified
+  Example format: ["50 x Laptops (HP EliteBook)", "Network installation and configuration", "User training (5 days)", "Monthly reports"]
+- compulsory_documents: Extract ALL required/mandatory documents that must be submitted with the bid (array of strings)
+  Look for sections like: "Required Documents", "Mandatory Returnable Documents", "Compulsory Documents", "Documents to Submit"
+  Include specific forms, certificates, declarations (e.g., SBD forms, tax certificates, company registration, declarations)
+  Example format: ["SBD 4 - Declaration of Interest", "SBD 6.1 - Preference Points Claim", "Valid Tax Clearance", "CSD Report", "Company Registration (CK/CIPC)"]
 - contact_email: Contact email address
 - contact_phone: Contact phone number  
 - contact_persons: List of contact persons (array of objects with name, role, email, phone)
