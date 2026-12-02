@@ -40,9 +40,11 @@ class AIExtractionAgent:
         self.enabled = OPENAI_AVAILABLE and bool(self.api_key)
         
         if self.enabled:
-            openai.api_key = self.api_key
+            # Initialize OpenAI client (new API style)
+            self.client = openai.OpenAI(api_key=self.api_key)
             logger.info(f"AI Extraction Agent initialized with model: {model}")
         else:
+            self.client = None
             if not OPENAI_AVAILABLE:
                 logger.warning("OpenAI library not installed. AI extraction disabled.")
             elif not self.api_key:
@@ -72,7 +74,7 @@ class AIExtractionAgent:
             
             logger.info(f"Calling OpenAI {self.model} for extraction")
             
-            response = openai.chat.completions.create(
+            response = self.client.chat.completions.create(
                 model=self.model,
                 messages=[
                     {
