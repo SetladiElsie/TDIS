@@ -50,7 +50,7 @@ class AIExtractionAgent:
             elif not self.api_key:
                 logger.warning("No OpenAI API key found. AI extraction disabled.")
     
-    def extract_structured_data(self, document_text: str, max_tokens: int = 2000) -> Optional[Dict[str, Any]]:
+    def extract_structured_data(self, document_text: str, max_tokens: int = 3000) -> Optional[Dict[str, Any]]:
         """
         Extract structured tender data using GPT.
         
@@ -67,8 +67,9 @@ class AIExtractionAgent:
         
         try:
             # Truncate document if too long (GPT has context limits)
-            if len(document_text) > 15000:
-                document_text = document_text[:15000] + "\n... [truncated]"
+            # Increased to 25000 characters to capture more detailed specifications
+            if len(document_text) > 25000:
+                document_text = document_text[:25000] + "\n... [truncated]"
             
             prompt = self._build_extraction_prompt(document_text)
             
@@ -110,26 +111,38 @@ class AIExtractionAgent:
 Extract all relevant information from this tender/RFQ document and return it as JSON.
 
 Required fields (use null if not found):
-- tender_id: Reference/bid number
-- tender_name: Title or description
-- organization: Issuing organization name
-- closing_date: Deadline (ISO format: YYYY-MM-DD if possible)
-- scope_of_work: What needs to be delivered (string)
-- mandatory_criteria: List of mandatory requirements (array)
-- evaluation_criteria: How bids will be evaluated (string)
-- pricing_schedule: Pricing details or structure (string)
-- submission_format: How to submit the bid (string)
-- deliverables: Expected deliverables (array)
-- compulsory_documents: Required documents to submit (array)
+- tender_id: Reference/bid number (e.g., RFQ-123, BID-456, Reference No: XXX)
+- tender_name: Title or description of the tender
+- organization: Issuing organization name (department, municipality, company)
+- closing_date: Submission deadline (ISO format: YYYY-MM-DD if possible)
+- scope_of_work: Extract the content from ONE of these sections (whichever exists, in priority order):
+  1. "Scope of Work" section
+  2. "Specifications" or "Detailed Specifications" section
+  3. "Requirements" or "Specification Requirements" section
+  4. "Terms of Reference" section
+  Extract the FULL content as a detailed string, including all technical details, quantities, and requirements. Do NOT summarize.
+- mandatory_criteria: List of mandatory/compulsory requirements that bidders must meet (array of strings)
+- evaluation_criteria: How bids will be evaluated/scored (string with criteria and weightings if available)
+- pricing_schedule: Pricing structure, bill of quantities, or cost breakdown (string)
+- submission_format: How to submit the bid - format, documents required, delivery method (string)
+- deliverables: Expected deliverables or outputs (array of strings)
+- compulsory_documents: Required documents to submit with bid (array of strings)
 - contact_email: Contact email address
-- contact_phone: Contact phone number
+- contact_phone: Contact phone number  
 - contact_persons: List of contact persons (array of objects with name, role, email, phone)
 - address: Physical or postal address (string)
-- briefing_session: Details about mandatory briefing (string with date/time/location)
+- briefing_session: Details about mandatory briefing/site visit (string with date/time/location)
 - estimated_duration: Contract duration or validity period (string)
-- budget_amount: Budget amount (number, extract just the number)
-- budget_currency: Currency (e.g., ZAR, USD)
-- document_type: Type of document (RFQ, RFP, Tender, etc.)
+- budget_amount: Budget amount (number only, no currency symbols)
+- budget_currency: Currency code (e.g., ZAR, USD, EUR)
+- document_type: Type of document (RFQ, RFP, Tender, ITB, etc.)
+
+IMPORTANT for scope_of_work:
+- Find and extract from ONLY ONE section (the first one you find in priority order above)
+- Include ALL details from that section - technical specs, quantities, descriptions
+- Keep the full content, do not summarize or truncate
+- If multiple sections exist, choose the most detailed one
+- If none of these sections exist, use null
 
 DOCUMENT TEXT:
 {document_text}
