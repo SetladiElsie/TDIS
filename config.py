@@ -116,15 +116,14 @@ class DevelopmentConfig(Config):
 
 
 class ProductionConfig(Config):
-    """Production — stricter pool, no debug output."""
+    """Production — small pool for Supabase pooler limits."""
     DEBUG = False
     LOG_LEVEL = 'INFO'
 
-    # Larger pool for production traffic
     SQLALCHEMY_ENGINE_OPTIONS = {
         **Config.SQLALCHEMY_ENGINE_OPTIONS,
-        'pool_size': 20,
-        'max_overflow': 40,
+        'pool_size': 2,
+        'max_overflow': 3,
     }
 
 

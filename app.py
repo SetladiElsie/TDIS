@@ -48,6 +48,7 @@ def create_app(config_name=None):
         logger.info("Cache initialized")
     except Exception as e:
         logger.warning(f"Cache initialization failed: {str(e)}")
+        logger.info("Using in-memory cache (Redis not available)")
         app.cache = None
     
     # Initialize email service
