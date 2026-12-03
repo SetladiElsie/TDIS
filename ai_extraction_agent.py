@@ -111,7 +111,18 @@ class AIExtractionAgent:
 Extract all relevant information from this tender/RFQ document and return it as JSON.
 
 Required fields (use null if not found):
-- tender_id: Reference/bid number (e.g., RFQ-123, BID-456, Reference No: XXX)
+- tender_id: Extract the reference/identification number from ANY of these:
+  - "Tender Number" or "Tender No"
+  - "Quotation Number" or "Quotation No" or "Quote No"
+  - "Bid Number" or "Bid No"
+  - "RFQ Number" or "RFQ No" or "RFQ:"
+  - "RFP Number" or "RFP No" or "RFP:"
+  - "Reference Number" or "Reference No" or "Ref No"
+  - "ITB Number" (Invitation to Bid)
+  - "Contract Number" or "Contract No"
+  Look for patterns like: RFQ-123, BID-456, T2026/27, QUO-789, 2026-RFP-001, etc.
+  Extract the FULL identifier including prefix, number, and suffix.
+  Example: "RFQ-0150-26-27", "BID-2026/123", "T-2026-033", "SCMU 05 - 2026/2027"
 - tender_name: Title or description of the tender
 - organization: Issuing organization name (department, municipality, company)
 - closing_date: Submission deadline (ISO format: YYYY-MM-DD if possible)
