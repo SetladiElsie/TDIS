@@ -8,15 +8,11 @@ services:
     plan: starter
     buildCommand: "pip install --upgrade pip && pip install -r requirements.txt && python -c \"import nltk; nltk.download('punkt', quiet=True); nltk.download('stopwords', quiet=True); nltk.download('averaged_perceptron_tagger', quiet=True); print('NLTK data downloaded')\""
     startCommand: "gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120 --access-logfile - --error-logfile -"
-    disk:
-      name: tdis-data
-      mountPath: /data
-      sizeGB: 1
     envVars:
       - key: FLASK_ENV
         value: production
       - key: DATABASE_URL
-        value: sqlite:////data/tender.db
+        value: postgresql://postgres:YOUR_SUPABASE_PASSWORD@db.yppqmliwgyqueqlhkivc.supabase.co:5432/postgres
       - key: SECRET_KEY
         generateValue: true
       - key: SEED_DEFAULT_USERS
@@ -24,15 +20,19 @@ services:
       - key: CORS_ORIGINS
         value: https://tdis-frontend.onrender.com,http://localhost:3000
       - key: UPLOAD_FOLDER
-        value: /data/uploads
+        value: /tmp/uploads
       - key: LOGS_FOLDER
-        value: /data/logs
+        value: /tmp/logs
       - key: MAX_FILE_SIZE
         value: 52428800
       - key: ENABLE_FILE_MIME_VALIDATION
         value: true
       - key: ENABLE_VIRUS_SCANNING
         value: false
+      - key: ENABLE_AI_EXTRACTION
+        value: true
+      - key: OPENAI_API_KEY
+        value: your-openai-api-key-here
       - key: LOG_LEVEL
         value: INFO
       - key: LOG_TO_STDOUT
