@@ -35,10 +35,41 @@ from extractors import (
     extract_briefing_session,
 )
 
+# Import Docling-based advanced extractor
+try:
+    from docling_extractor import extract_text_from_pdf_advanced, get_docling_extractor
+    DOCLING_AVAILABLE = True
+except ImportError:
+    DOCLING_AVAILABLE = False
+
 
 # ── file readers ───────────────────────────────────────────────────────────────
 
 def extract_text_from_pdf(filepath):
+    """
+    Extract text from PDF using Docling (AI-powered) with PyPDF2 fallback.
+    
+    Priority:
+    1. Try Docling for better structure and table extraction
+    2. Fall back to PyPDF2 if Docling fails or is unavailable
+    
+    Args:
+        filepath: Path to PDF file
+        
+    Returns:
+        Extracted text as string
+    """
+    # Try Docling first (if available)
+    if DOCLING_AVAILABLE:
+        try:
+            return extract_text_from_pdf_advanced(filepath)
+        except Exception as e:
+            # Docling failed, log and fall back to PyPDF2
+            from logger import get_logger
+            logger = get_logger(__name__)
+            logger.warning(f"Docling extraction failed, using PyPDF2 fallback: {e}")
+    
+    # PyPDF2 fallback (original implementation)
     try:
         pages = []
         with open(filepath, 'rb') as f:
