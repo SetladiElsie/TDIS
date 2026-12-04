@@ -1,55 +1,19 @@
 #!/usr/bin/env bash
-# Render build script for TDIS backend
+# Render build script
 
-set -e  # Exit on error
+set -o errexit  # Exit on error
 
-echo "===================================="
-echo "Starting TDIS Backend Build"
-echo "===================================="
+# Clear Python cache to avoid stale bytecode issues
+echo "🧹 Clearing Python cache..."
+python clear_cache.py || true
 
 # Install Python dependencies
-echo "📦 Installing Python dependencies..."
+echo "📦 Installing dependencies..."
 pip install --upgrade pip
 pip install -r requirements.txt
 
-# Create necessary directories in /tmp (free tier compatible)
-echo "📁 Creating application directories..."
-mkdir -p /tmp/uploads
-mkdir -p /tmp/logs
-mkdir -p instance
-
-# Download NLTK data (required for text extraction)
+# Download NLTK data if needed
 echo "📚 Downloading NLTK data..."
-python -c "
-import nltk
-import ssl
+python -c "import nltk; nltk.download('punkt', quiet=True); nltk.download('stopwords', quiet=True)" || true
 
-# Handle SSL certificate issues
-try:
-    _create_unverified_https_context = ssl._create_unverified_context
-except AttributeError:
-    pass
-else:
-    ssl._create_default_https_context = _create_unverified_https_context
-
-nltk.download('punkt', quiet=True)
-nltk.download('stopwords', quiet=True)
-nltk.download('averaged_perceptron_tagger', quiet=True)
-print('✅ NLTK data downloaded successfully')
-"
-
-# Initialize database schema
-echo "🗄️ Initializing database..."
-python -c "
-from app import create_app
-from models import db
-
-app = create_app('production')
-with app.app_context():
-    db.create_all()
-    print('✅ Database tables created')
-"
-
-echo "===================================="
-echo "✅ Build Complete!"
-echo "===================================="
+echo "✅ Build completed successfully!"
