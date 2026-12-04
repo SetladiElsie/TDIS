@@ -20,9 +20,9 @@ python-docx>=1.1.2
 openpyxl==3.1.5
 Pillow==10.4.0
 
-# Advanced PDF Extraction with AI (Docling) - Optional
-# Docling will use its own dependency resolution
-docling>=2.156.0
+# Advanced PDF Extraction with AI (Docling) - Temporarily disabled due to dependency conflicts
+# To enable: uncomment docling and test locally first
+# docling>=2.0.0
 
 # NLP (minimal - only nltk)
 nltk==3.8.1
@@ -31,7 +31,7 @@ nltk==3.8.1
 redis==5.0.8
 
 # HTTP
-requests==2.32.3
+requests>=2.32.3
 
 # Logging
 python-json-logger==2.0.7
