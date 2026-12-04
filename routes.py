@@ -411,7 +411,12 @@ def _run_progressive_extraction(extraction_id: str, upload_paths: list):
                             # For lists: merge unique items
                             existing = merged_data.get(field, [])
                             if isinstance(existing, list):
-                                merged_data[field] = list(set(existing + value))
+                                # Check if list contains unhashable types (like dicts)
+                                try:
+                                    merged_data[field] = list(set(existing + value))
+                                except TypeError:
+                                    # List contains unhashable items (dicts), just extend
+                                    merged_data[field] = existing + value
                             else:
                                 merged_data[field] = value
                             found_fields.add(field)
