@@ -9,7 +9,7 @@
         value: false
 
       - key: CORS_ORIGINS
-        value: https://tdis-frontend.onrender.com,http://localhost:3000
+        value: https://tia-tender-document-extractor.onrender.com,http://localhost:3000
 
       - key: UPLOAD_FOLDER
         value: /tmp/uploads
