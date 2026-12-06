@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { listResults, getResults, updateResult, getUsers } from '../services/api';
 import { parseExtractionData, formatSouthAfricanPhone } from '../utils/helpers';
 import '../styles/Results.css';
@@ -20,6 +20,9 @@ const Results = ({ data, refreshTrigger, onResultsCountChange }) => {
   const [userFilter, setUserFilter] = useState('');
   const [contextMenu, setContextMenu] = useState({ visible: false, x: 0, y: 0, extractionId: null, status: null });
   const [expandedDocuments, setExpandedDocuments] = useState({});
+  
+  // Debounce timers for comment and bid price updates
+  const updateTimers = useRef({});
 
   const itemsPerPage = 10;
 
@@ -59,6 +62,39 @@ const Results = ({ data, refreshTrigger, onResultsCountChange }) => {
     }
   }, []);
 
+  // Debounced update function - delays API call until user stops typing
+  const debouncedUpdate = useCallback((extractionId, field, value, delay = 800) => {
+    // Clear existing timer for this field
+    const timerKey = `${extractionId}-${field}`;
+    if (updateTimers.current[timerKey]) {
+      clearTimeout(updateTimers.current[timerKey]);
+    }
+
+    // Set new timer
+    updateTimers.current[timerKey] = setTimeout(async () => {
+      try {
+        const updated = await updateResult(extractionId, { [field]: value });
+        
+        // Update expanded data
+        setExpandedData((prev) => ({
+          ...prev,
+          [extractionId]: updated,
+        }));
+        
+        // Update results list
+        setResults((prev) =>
+          prev.map((item) =>
+            item.extraction_id === extractionId
+              ? { ...item, [field]: updated[field] || '' }
+              : item
+          )
+        );
+      } catch (err) {
+        setStatusUpdateError(err.message || `Could not update ${field}.`);
+      }
+    }, delay);
+  }, []);
+
   useEffect(() => {
     loadResults();
     loadUsers();
@@ -70,6 +106,9 @@ const Results = ({ data, refreshTrigger, onResultsCountChange }) => {
     window.addEventListener('click', handleGlobalClick);
     return () => {
       window.removeEventListener('click', handleGlobalClick);
+      
+      // Clear all pending update timers on unmount
+      Object.values(updateTimers.current).forEach(timer => clearTimeout(timer));
     };
   }, []);
 
@@ -561,27 +600,18 @@ const Results = ({ data, refreshTrigger, onResultsCountChange }) => {
                                   className="form-control"
                                   value={full.total_bid_price || ''}
                                   placeholder="e.g. R 125000.00"
-                                  onChange={async (e) => {
+                                  onChange={(e) => {
                                     const nextValue = e.target.value;
+                                    // Update UI immediately
                                     setExpandedData((prev) => ({
                                       ...prev,
-                                      [full.extraction_id]: { ...prev[full.extraction_id], total_bid_price: nextValue },
+                                      [full.extraction_id]: { 
+                                        ...prev[full.extraction_id], 
+                                        total_bid_price: nextValue 
+                                      },
                                     }));
-                                    try {
-                                      const updated = await updateResult(full.extraction_id, {
-                                        total_bid_price: nextValue,
-                                      });
-                                      setExpandedData((prev) => ({
-                                        ...prev,
-                                        [full.extraction_id]: updated,
-                                      }));
-                                      setResults((prev) => prev.map((item) => item.extraction_id === full.extraction_id ? {
-                                        ...item,
-                                        total_bid_price: updated.total_bid_price || '',
-                                      } : item));
-                                    } catch (err) {
-                                      setStatusUpdateError(err.message || 'Could not update total bid price.');
-                                    }
+                                    // Debounce API call
+                                    debouncedUpdate(full.extraction_id, 'total_bid_price', nextValue);
                                   }}
                                 />
                               </div>
@@ -596,27 +626,18 @@ const Results = ({ data, refreshTrigger, onResultsCountChange }) => {
                                 rows={3}
                                 value={full.comment || ''}
                                 placeholder="Add a comment about this tender..."
-                                onChange={async (e) => {
+                                onChange={(e) => {
                                   const nextComment = e.target.value;
+                                  // Update UI immediately
                                   setExpandedData((prev) => ({
                                     ...prev,
-                                    [full.extraction_id]: { ...prev[full.extraction_id], comment: nextComment },
+                                    [full.extraction_id]: { 
+                                      ...prev[full.extraction_id], 
+                                      comment: nextComment 
+                                    },
                                   }));
-                                  try {
-                                    const updated = await updateResult(full.extraction_id, {
-                                      comment: nextComment,
-                                    });
-                                    setExpandedData((prev) => ({
-                                      ...prev,
-                                      [full.extraction_id]: updated,
-                                    }));
-                                    setResults((prev) => prev.map((item) => item.extraction_id === full.extraction_id ? {
-                                      ...item,
-                                      comment: updated.comment || '',
-                                    } : item));
-                                  } catch (err) {
-                                    setStatusUpdateError(err.message || 'Could not update comment.');
-                                  }
+                                  // Debounce API call
+                                  debouncedUpdate(full.extraction_id, 'comment', nextComment);
                                 }}
                               />
                             </div>
