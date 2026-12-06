@@ -711,13 +711,13 @@ const Results = ({ data, refreshTrigger, onResultsCountChange }) => {
 
                           <div className="detail-section">
                             <div className="checklist-header">
-                              {full.sharepoint_link && (
+                              {(full.sharepoint_link && full.sharepoint_link.trim() !== '') && (
                                 <a 
                                   href={full.sharepoint_link}
                                   target="_blank" 
                                   rel="noopener noreferrer"
                                   className="btn btn-primary"
-                                  style={{ textDecoration: 'none' }}
+                                  style={{ textDecoration: 'none', marginBottom: '1rem' }}
                                 >
                                   📁 View Completed Tender Bids
                                 </a>
@@ -738,7 +738,7 @@ const Results = ({ data, refreshTrigger, onResultsCountChange }) => {
                                 placeholder="https://technologyinfrastracture.sharepoint.com/..."
                                 onChange={(e) => {
                                   const nextValue = e.target.value;
-                                  // Update UI immediately
+                                  // Update UI immediately (keeps button visible while typing)
                                   setExpandedData((prev) => ({
                                     ...prev,
                                     [full.extraction_id]: { 
