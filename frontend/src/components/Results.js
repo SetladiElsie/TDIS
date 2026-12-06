@@ -718,17 +718,25 @@ const Results = ({ data, refreshTrigger, onResultsCountChange }) => {
 
                           <div className="detail-section">
                             <div className="checklist-header">
-                              {(full.sharepoint_link && full.sharepoint_link.trim() !== '') && (
-                                <a 
-                                  href={full.sharepoint_link}
-                                  target="_blank" 
-                                  rel="noopener noreferrer"
-                                  className="btn btn-primary"
-                                  style={{ textDecoration: 'none', marginBottom: '1rem' }}
-                                >
-                                  📁 View Completed Tender Bids
-                                </a>
-                              )}
+                              {(() => {
+                                // Get current value from either local edit state or server data
+                                const currentLink = editableFields[`${full.extraction_id}-sharepoint_link`] !== undefined
+                                  ? editableFields[`${full.extraction_id}-sharepoint_link`]
+                                  : full.sharepoint_link || '';
+                                
+                                // Show button if there's any non-empty link
+                                return currentLink.trim() !== '' && (
+                                  <a 
+                                    href={currentLink}
+                                    target="_blank" 
+                                    rel="noopener noreferrer"
+                                    className="btn btn-primary"
+                                    style={{ textDecoration: 'none', marginBottom: '1rem' }}
+                                  >
+                                    📁 View Completed Tender Bids
+                                  </a>
+                                );
+                              })()}
                               <h3 className="detail-title">Tender Submission Checklist</h3>
                             </div>
                             
