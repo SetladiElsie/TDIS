@@ -141,19 +141,26 @@ Required fields (use null if not found):
   
   Extract the FULL content as a detailed string, including all technical details, quantities, and requirements. Do NOT summarize.
   
-- mandatory_criteria: Extract mandatory/compulsory REQUIREMENTS that bidders must meet to qualify (NOT documents to submit). Look for:
+- mandatory_criteria: Extract mandatory/compulsory REQUIREMENTS that bidders must meet to qualify. Look for:
   - "Mandatory Requirements" or "Eligibility Criteria" section  
   - "Minimum Requirements" or "Qualification Criteria" section
   - "Stage 1" or "Stage 1: Mandatory Requirements" section
   - Requirements marked as "MUST", "SHALL", "COMPULSORY", or "MANDATORY"
   
   **CRITICAL FOR TABLES IN MANDATORY REQUIREMENTS:**
-  - If you find a table with columns like "No.", "Requirements", "Status"
+  - If you find a "Stage 1: Mandatory Requirements" table with columns like "No.", "Requirements", "Status"
   - Extract ALL rows marked as "Mandatory" (ignore "Preferential Points")
   - Each requirement should be a separate item in the array
-  - Example from table: ["Compliant and Valid Tax Clearance Certificate", "CSD Registration Report", "Completed Pricing Schedule or quotation", "Delivery lead times must be stated by the bidder", "Completed and signed SBD 4 (Declaration of Interest)", "At least One (1) reference letter pertaining to supply/provision of Licenses of a similar nature"]
+  - Include BOTH qualification requirements AND document submission requirements
+  - Example from table: 
+    * "Compliant and Valid Tax Clearance Certificate"
+    * "CSD Registration Report"
+    * "Completed Pricing Schedule or quotation"
+    * "Delivery lead times must be stated by the bidder"
+    * "Completed and signed SBD 4 (Declaration of Interest)"
+    * "At least One (1) reference letter pertaining to supply/provision of Licenses of a similar nature"
   
-  Extract as array of strings. Include qualifications, experience, certifications, registrations, compliance requirements.
+  Extract as array of strings. Include ALL mandatory items from Stage 1 tables, qualification requirements, documents to submit, and compliance requirements.
   
 - evaluation_criteria: How bids will be evaluated/scored (string with criteria and weightings if available)
 - pricing_schedule: Pricing structure, bill of quantities, or cost breakdown (string)
@@ -162,19 +169,19 @@ Required fields (use null if not found):
   Look for sections like: "Deliverables", "Expected Outputs", "Items to Supply", "Bill of Quantities"
   Include quantities if specified
   Example format: ["50 x Laptops (HP EliteBook)", "Network installation and configuration", "User training (5 days)", "Monthly reports"]
-- compulsory_documents: Extract ONLY the documents/forms that must be SUBMITTED with the bid. Look for:
-  - "Required Documents" or "Mandatory Returnable Documents" section
+- compulsory_documents: Extract ONLY additional documents/forms NOT already in mandatory_criteria. Look for:
+  - "Required Documents" or "Mandatory Returnable Documents" section (separate from Stage 1)
   - "Compulsory Documents" or "Documents to Submit" section  
   - "Returnable Schedule" or "Submission Requirements" section
-  - "Stage 1: Mandatory Requirements" table (documents to submit)
+  - Additional document requirements outside of Stage 1 Mandatory Requirements
   
-  **CRITICAL FOR MANDATORY DOCUMENTS TABLE:**
-  - If you find a requirements table, extract items that are DOCUMENTS (forms, certificates, reports)
-  - Each document should be a separate item in the array
-  - Include the full description from the table
-  - Example: ["Compliant and Valid Tax Clearance Certificate", "CSD Registration Report", "Completed Pricing Schedule or quotation", "Completed and signed SBD 4 (Declaration of Interest)", "Completed and signed SDB 6.1. (Preferential Points Form)", "At least One (1) reference letter pertaining to supply/provision of Licenses of a similar nature"]
+  **IMPORTANT:** 
+  - Do NOT duplicate items already in mandatory_criteria
+  - Only include documents mentioned in SEPARATE sections from Stage 1
+  - If all documents are in Stage 1 Mandatory Requirements, this field may be empty or have fewer items
+  - Example additional documents: ["Company profile", "Three contactable references", "Proof of banking details on company letterhead", "Certified copy of Company Registration (CK/CIPC)"]
   
-  Include specific forms, certificates, declarations that must be physically submitted with the bid.
+  Include specific forms, certificates, declarations from sections OTHER than Stage 1 Mandatory Requirements.
   
 - contact_email: Contact email address
 - contact_phone: Contact phone number  
