@@ -128,16 +128,33 @@ Required fields (use null if not found):
 - closing_date: Submission deadline (ISO format: YYYY-MM-DD if possible)
 - scope_of_work: Extract the content from ONE of these sections (whichever exists, in priority order):
   1. "Scope of Work" section
-  2. "Specifications" or "Detailed Specifications" section
+  2. "Specifications" or "Detailed Specifications" section (INCLUDING all table content)
   3. "Requirements" or "Specification Requirements" section
   4. "Terms of Reference" section
+  
+  **CRITICAL FOR TABLES IN SPECIFICATIONS:**
+  - If you find a SPECIFICATION table with columns like "Line", "Item and Description", "Quantity"
+  - Extract ALL rows from the table as a formatted string
+  - Format each item on a new line with quantity if specified
+  - Example format: "1. Adobe Creative Suite licenses (Acrobat Pro and Photoshop) - Subscription-based, annual licenses, per user - Quantity: 5"
+  - Include ALL items/services listed in the specification table
+  
   Extract the FULL content as a detailed string, including all technical details, quantities, and requirements. Do NOT summarize.
+  
 - mandatory_criteria: Extract mandatory/compulsory REQUIREMENTS that bidders must meet to qualify (NOT documents to submit). Look for:
   - "Mandatory Requirements" or "Eligibility Criteria" section  
   - "Minimum Requirements" or "Qualification Criteria" section
+  - "Stage 1" or "Stage 1: Mandatory Requirements" section
   - Requirements marked as "MUST", "SHALL", "COMPULSORY", or "MANDATORY"
-  Extract as array of strings. Include qualifications, experience, certifications, registrations, compliance requirements - NOT submission documents.
-  Example format: ["3 years experience in IT procurement", "BBBEE Level 1-4 certification", "Valid company registration with CIPC", "ISO 9001 certified", "Minimum annual turnover of R5 million"]
+  
+  **CRITICAL FOR TABLES IN MANDATORY REQUIREMENTS:**
+  - If you find a table with columns like "No.", "Requirements", "Status"
+  - Extract ALL rows marked as "Mandatory" (ignore "Preferential Points")
+  - Each requirement should be a separate item in the array
+  - Example from table: ["Compliant and Valid Tax Clearance Certificate", "CSD Registration Report", "Completed Pricing Schedule or quotation", "Delivery lead times must be stated by the bidder", "Completed and signed SBD 4 (Declaration of Interest)", "At least One (1) reference letter pertaining to supply/provision of Licenses of a similar nature"]
+  
+  Extract as array of strings. Include qualifications, experience, certifications, registrations, compliance requirements.
+  
 - evaluation_criteria: How bids will be evaluated/scored (string with criteria and weightings if available)
 - pricing_schedule: Pricing structure, bill of quantities, or cost breakdown (string)
 - submission_format: How to submit the bid - format, documents required, delivery method (string)
@@ -145,12 +162,20 @@ Required fields (use null if not found):
   Look for sections like: "Deliverables", "Expected Outputs", "Items to Supply", "Bill of Quantities"
   Include quantities if specified
   Example format: ["50 x Laptops (HP EliteBook)", "Network installation and configuration", "User training (5 days)", "Monthly reports"]
-- compulsory_documents: Extract ONLY the documents/forms that must be SUBMITTED with the bid (NOT qualification requirements). Look for:
+- compulsory_documents: Extract ONLY the documents/forms that must be SUBMITTED with the bid. Look for:
   - "Required Documents" or "Mandatory Returnable Documents" section
   - "Compulsory Documents" or "Documents to Submit" section  
   - "Returnable Schedule" or "Submission Requirements" section
+  - "Stage 1: Mandatory Requirements" table (documents to submit)
+  
+  **CRITICAL FOR MANDATORY DOCUMENTS TABLE:**
+  - If you find a requirements table, extract items that are DOCUMENTS (forms, certificates, reports)
+  - Each document should be a separate item in the array
+  - Include the full description from the table
+  - Example: ["Compliant and Valid Tax Clearance Certificate", "CSD Registration Report", "Completed Pricing Schedule or quotation", "Completed and signed SBD 4 (Declaration of Interest)", "Completed and signed SDB 6.1. (Preferential Points Form)", "At least One (1) reference letter pertaining to supply/provision of Licenses of a similar nature"]
+  
   Include specific forms, certificates, declarations that must be physically submitted with the bid.
-  Example format: ["SBD 4 - Declaration of Interest", "SBD 6.1 - Preference Points Claim Form", "Original Tax Clearance Certificate", "CSD Report (not older than 30 days)", "Certified copy of Company Registration (CK/CIPC)", "Proof of banking details on company letterhead", "Company profile", "Three contactable references"]
+  
 - contact_email: Contact email address
 - contact_phone: Contact phone number  
 - contact_persons: List of contact persons (array of objects with name, role, email, phone)
@@ -161,12 +186,12 @@ Required fields (use null if not found):
 - budget_currency: Currency code (e.g., ZAR, USD, EUR)
 - document_type: Type of document (RFQ, RFP, Tender, ITB, etc.)
 
-IMPORTANT for scope_of_work:
-- Find and extract from ONLY ONE section (the first one you find in priority order above)
-- Include ALL details from that section - technical specs, quantities, descriptions
-- Keep the full content, do not summarize or truncate
-- If multiple sections exist, choose the most detailed one
-- If none of these sections exist, use null
+IMPORTANT NOTES:
+- When you see tables, extract ALL content from them
+- Tables often contain critical specifications and requirements
+- Format table content as readable text (not as actual table structure)
+- Each table row should become a separate list item or line
+- Preserve quantities, descriptions, and all details from tables
 
 DOCUMENT TEXT:
 {document_text}
