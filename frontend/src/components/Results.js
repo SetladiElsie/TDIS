@@ -711,17 +711,50 @@ const Results = ({ data, refreshTrigger, onResultsCountChange }) => {
 
                           <div className="detail-section">
                             <div className="checklist-header">
-                              <a 
-                                href="https://technologyinfrastracture.sharepoint.com/:f:/r/sites/TIASolutions/TIA%20share/SALES/COMPLETED%20Government%20Tender%20Bids?d=wa6c6d023169148bea2aaa8184371c27b&csf=1&web=1&e=kJY4ng" 
-                                target="_blank" 
-                                rel="noopener noreferrer"
-                                className="btn btn-primary"
-                                style={{ textDecoration: 'none' }}
-                              >
-                                📁 View Completed Tender Bids
-                              </a>
+                              {full.sharepoint_link && (
+                                <a 
+                                  href={full.sharepoint_link}
+                                  target="_blank" 
+                                  rel="noopener noreferrer"
+                                  className="btn btn-primary"
+                                  style={{ textDecoration: 'none' }}
+                                >
+                                  📁 View Completed Tender Bids
+                                </a>
+                              )}
                               <h3 className="detail-title">Tender Submission Checklist</h3>
                             </div>
+                            
+                            {/* SharePoint Link Input */}
+                            <div className="detail-item mb-3">
+                              <label className="detail-label" htmlFor={`sharepoint-link-${full.extraction_id}`}>
+                                SharePoint Folder Link (for {full.extracted_data?.organization || 'this organization'})
+                              </label>
+                              <input
+                                id={`sharepoint-link-${full.extraction_id}`}
+                                className="form-control"
+                                type="url"
+                                value={full.sharepoint_link || ''}
+                                placeholder="https://technologyinfrastracture.sharepoint.com/..."
+                                onChange={(e) => {
+                                  const nextValue = e.target.value;
+                                  // Update UI immediately
+                                  setExpandedData((prev) => ({
+                                    ...prev,
+                                    [full.extraction_id]: { 
+                                      ...prev[full.extraction_id], 
+                                      sharepoint_link: nextValue 
+                                    },
+                                  }));
+                                  // Debounce API call
+                                  debouncedUpdate(full.extraction_id, 'sharepoint_link', nextValue);
+                                }}
+                              />
+                              <small className="text-muted">
+                                Paste the SharePoint folder link for completed bids from this organization
+                              </small>
+                            </div>
+                            
                             <div className="checklist-container">
                               {[
                                 'Company Resolution Letter',

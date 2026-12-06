@@ -165,6 +165,7 @@ class Extraction(db.Model):
     assigned_user_name = db.Column(db.String(100))
     comment            = db.Column(db.Text)
     total_bid_price    = db.Column(db.String(100))
+    sharepoint_link    = db.Column(db.String(500))  # SharePoint folder link for this organization
 
     # ── JSONB list fields (native JSONB on PostgreSQL, JSON on SQLite) ────
     # JSONB gives: faster reads, GIN indexing, @> containment queries,
@@ -231,6 +232,7 @@ class Extraction(db.Model):
             },
             'comment':            self.comment or '',
             'total_bid_price':    self.total_bid_price or '',
+            'sharepoint_link':    self.sharepoint_link or '',
             'supporting_documents': self.supporting_documents or [],
             'extracted_data':     extracted_data,
             'confidence_scores':  self.confidence_scores or {},
