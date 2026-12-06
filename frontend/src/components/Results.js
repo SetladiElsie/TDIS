@@ -765,7 +765,7 @@ const Results = ({ data, refreshTrigger, onResultsCountChange }) => {
                                     [fieldKey]: nextValue,
                                   }));
                                   
-                                  // Also update expanded data for button visibility
+                                  // Also update expanded data for consistency
                                   setExpandedData((prev) => ({
                                     ...prev,
                                     [full.extraction_id]: { 
@@ -776,15 +776,6 @@ const Results = ({ data, refreshTrigger, onResultsCountChange }) => {
                                   
                                   // Debounce API call
                                   debouncedUpdate(full.extraction_id, 'sharepoint_link', nextValue);
-                                }}
-                                onBlur={() => {
-                                  // Clear local state on blur (field loses focus)
-                                  const fieldKey = `${full.extraction_id}-sharepoint_link`;
-                                  setEditableFields((prev) => {
-                                    const newState = { ...prev };
-                                    delete newState[fieldKey];
-                                    return newState;
-                                  });
                                 }}
                               />
                               <small className="text-muted">
