@@ -23,6 +23,9 @@ const Results = ({ data, refreshTrigger, onResultsCountChange }) => {
   
   // Debounce timers for comment and bid price updates
   const updateTimers = useRef({});
+  
+  // Local state for editable fields (prevents value loss during typing)
+  const [editableFields, setEditableFields] = useState({});
 
   const itemsPerPage = 10;
 
@@ -75,25 +78,29 @@ const Results = ({ data, refreshTrigger, onResultsCountChange }) => {
       try {
         const updated = await updateResult(extractionId, { [field]: value });
         
-        // Update expanded data
-        setExpandedData((prev) => ({
-          ...prev,
-          [extractionId]: updated,
-        }));
-        
-        // Update results list
-        setResults((prev) =>
-          prev.map((item) =>
-            item.extraction_id === extractionId
-              ? { ...item, [field]: updated[field] || '' }
-              : item
-          )
-        );
+        // Only update if user is not currently editing this field
+        const currentValue = editableFields[`${extractionId}-${field}`];
+        if (currentValue === undefined || currentValue === value) {
+          // Update expanded data with server response
+          setExpandedData((prev) => ({
+            ...prev,
+            [extractionId]: updated,
+          }));
+          
+          // Update results list
+          setResults((prev) =>
+            prev.map((item) =>
+              item.extraction_id === extractionId
+                ? { ...item, [field]: updated[field] || '' }
+                : item
+            )
+          );
+        }
       } catch (err) {
         setStatusUpdateError(err.message || `Could not update ${field}.`);
       }
     }, delay);
-  }, []);
+  }, [editableFields]);
 
   useEffect(() => {
     loadResults();
@@ -734,11 +741,23 @@ const Results = ({ data, refreshTrigger, onResultsCountChange }) => {
                                 id={`sharepoint-link-${full.extraction_id}`}
                                 className="form-control"
                                 type="url"
-                                value={full.sharepoint_link || ''}
+                                value={
+                                  editableFields[`${full.extraction_id}-sharepoint_link`] !== undefined
+                                    ? editableFields[`${full.extraction_id}-sharepoint_link`]
+                                    : full.sharepoint_link || ''
+                                }
                                 placeholder="https://technologyinfrastracture.sharepoint.com/..."
                                 onChange={(e) => {
                                   const nextValue = e.target.value;
-                                  // Update UI immediately (keeps button visible while typing)
+                                  const fieldKey = `${full.extraction_id}-sharepoint_link`;
+                                  
+                                  // Update local editable state immediately
+                                  setEditableFields((prev) => ({
+                                    ...prev,
+                                    [fieldKey]: nextValue,
+                                  }));
+                                  
+                                  // Also update expanded data for button visibility
                                   setExpandedData((prev) => ({
                                     ...prev,
                                     [full.extraction_id]: { 
@@ -746,8 +765,18 @@ const Results = ({ data, refreshTrigger, onResultsCountChange }) => {
                                       sharepoint_link: nextValue 
                                     },
                                   }));
+                                  
                                   // Debounce API call
                                   debouncedUpdate(full.extraction_id, 'sharepoint_link', nextValue);
+                                }}
+                                onBlur={() => {
+                                  // Clear local state on blur (field loses focus)
+                                  const fieldKey = `${full.extraction_id}-sharepoint_link`;
+                                  setEditableFields((prev) => {
+                                    const newState = { ...prev };
+                                    delete newState[fieldKey];
+                                    return newState;
+                                  });
                                 }}
                               />
                               <small className="text-muted">
