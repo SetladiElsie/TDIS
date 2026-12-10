@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { register } from '../services/authService';
 import '../styles/Auth.css';
 
 const Register = () => {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -69,7 +71,8 @@ const Register = () => {
     try {
       const response = await register(formData.name, formData.email, formData.password);
       console.log('Registration successful:', response);
-      window.location.href = '/';
+      // Use React Router navigate instead of window.location
+      navigate('/', { replace: true });
     } catch (err) {
       console.error('Registration failed:', err);
       const errorData = err.response?.data;

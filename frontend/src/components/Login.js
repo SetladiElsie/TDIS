@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { login } from '../services/authService';
 import '../styles/Auth.css';
 
 const Login = ({ onLogin }) => {
+  const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -20,7 +22,8 @@ const Login = ({ onLogin }) => {
       if (onLogin) {
         onLogin(response.user);
       }
-      window.location.href = '/';
+      // Use React Router navigate instead of window.location
+      navigate('/', { replace: true });
     } catch (err) {
       console.error('Login failed:', err);
       setError(

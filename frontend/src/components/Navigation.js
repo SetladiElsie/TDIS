@@ -40,18 +40,10 @@ const Navigation = ({ tenderCount }) => {
     }
   };
 
-  const handleLogout = async () => {
-    try {
-      logout();
-      // Small delay to ensure state is cleared
-      await new Promise(resolve => setTimeout(resolve, 100));
-      // Use replace to avoid back button issues
-      navigate('/login', { replace: true });
-    } catch (error) {
-      console.error('Logout error:', error);
-      // Fallback to full page redirect
-      window.location.href = '/login';
-    }
+  const handleLogout = () => {
+    logout();
+    // Use replace to avoid back button issues
+    navigate('/login', { replace: true });
   };
 
   const toggleUserMenu = () => {

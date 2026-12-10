@@ -306,6 +306,9 @@ export const validateToken = async (token) => {
   }
 };
 
+// Flag to prevent redirect loops
+let isRedirecting = false;
+
 /**
  * Setup axios interceptor to handle 401 errors
  */
@@ -316,10 +319,15 @@ export const setupAuthInterceptor = () => {
       if (error.response && error.response.status === 401) {
         // Token expired or invalid
         clearAuth();
-        // Only redirect if not already on login page
-        if (window.location.pathname !== '/login') {
+        // Only redirect if not already on login page and not already redirecting
+        if (window.location.pathname !== '/login' && !isRedirecting) {
+          isRedirecting = true;
           // Use relative path for SPA routing
           window.location.pathname = '/login';
+          // Reset flag after redirect completes
+          setTimeout(() => {
+            isRedirecting = false;
+          }, 1000);
         }
       }
       return Promise.reject(error);
