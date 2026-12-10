@@ -128,12 +128,10 @@ export const login = async (email, password) => {
 };
 
 /**
- * Logout user
+ * Logout user (clears auth data only, caller handles navigation)
  */
 export const logout = () => {
   clearAuth();
-  // Use history state replacement to avoid 404
-  window.location.replace('/login');
 };
 
 /**
@@ -318,8 +316,10 @@ export const setupAuthInterceptor = () => {
       if (error.response && error.response.status === 401) {
         // Token expired or invalid
         clearAuth();
+        // Only redirect if not already on login page
         if (window.location.pathname !== '/login') {
-          window.location.href = '/login';
+          // Force full page reload to login
+          window.location.href = window.location.origin + '/login';
         }
       }
       return Promise.reject(error);
