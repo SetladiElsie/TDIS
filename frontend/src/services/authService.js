@@ -132,7 +132,8 @@ export const login = async (email, password) => {
  */
 export const logout = () => {
   clearAuth();
-  window.location.href = '/login';
+  // Use history state replacement to avoid 404
+  window.location.replace('/login');
 };
 
 /**
