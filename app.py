@@ -61,10 +61,13 @@ def create_app(config_name=None):
         app.email_service = None
     
     # Enable CORS with config
+    cors_origins = app.config.get('CORS_ORIGINS', ['*'])
+    logger.info(f"CORS origins configured: {cors_origins}")
+    
     CORS(
         app,
         resources={r"/api/*": {
-            "origins": app.config.get('CORS_ORIGINS', ['*']),
+            "origins": cors_origins,
             "methods": app.config.get('CORS_METHODS', ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']),
             "allow_headers": app.config.get('CORS_ALLOW_HEADERS', ['Content-Type', 'Authorization', 'Accept']),
             "supports_credentials": True,

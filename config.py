@@ -59,7 +59,7 @@ class Config:
     CACHE_DEFAULT_TIMEOUT = 3600
 
     # ── CORS ──────────────────────────────────────────────────────────────────
-    CORS_ORIGINS = os.getenv('CORS_ORIGINS', 'http://localhost:3000').split(',')
+    CORS_ORIGINS = os.getenv('CORS_ORIGINS', 'http://localhost:3000,https://tia-tender-document-extractor.onrender.com').split(',')
     CORS_METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']
     CORS_ALLOW_HEADERS = ['Content-Type', 'Authorization', 'Accept']
 
