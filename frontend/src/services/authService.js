@@ -318,8 +318,8 @@ export const setupAuthInterceptor = () => {
         clearAuth();
         // Only redirect if not already on login page
         if (window.location.pathname !== '/login') {
-          // Force full page reload to login
-          window.location.href = window.location.origin + '/login';
+          // Use relative path for SPA routing
+          window.location.pathname = '/login';
         }
       }
       return Promise.reject(error);
