@@ -5,6 +5,8 @@ import Results from './components/Results';
 import ImportPanel from './components/ImportPanel';
 import Login from './components/Login';
 import Register from './components/Register';
+import ForgotPassword from './components/ForgotPassword';
+import ResetPassword from './components/ResetPassword';
 import UserManagement from './components/UserManagement';
 import Profile from './components/Profile';
 import Navigation from './components/Navigation';
@@ -176,6 +178,18 @@ function AppContent() {
           path="/register" 
           element={
             authenticated ? <Navigate to="/" replace /> : <Register />
+          } 
+        />
+        <Route 
+          path="/forgot-password" 
+          element={
+            authenticated ? <Navigate to="/" replace /> : <ForgotPassword />
+          } 
+        />
+        <Route 
+          path="/reset-password" 
+          element={
+            authenticated ? <Navigate to="/" replace /> : <ResetPassword />
           } 
         />
 

@@ -295,6 +295,29 @@ export const resetUserPassword = async (userId) => {
 };
 
 /**
+ * Request password reset - sends email with reset link
+ */
+export const forgotPassword = async (email) => {
+  const response = await axios.post(`${AUTH_URL}/forgot-password`, {
+    email,
+  });
+  
+  return response.data;
+};
+
+/**
+ * Reset password using reset token from email
+ */
+export const resetPassword = async (token, newPassword) => {
+  const response = await axios.post(`${AUTH_URL}/reset-password`, {
+    token,
+    new_password: newPassword,
+  });
+  
+  return response.data;
+};
+
+/**
  * Validate token
  */
 export const validateToken = async (token) => {

@@ -194,6 +194,152 @@ def validate_token():
         return jsonify({'error': 'Validation failed'}), 500
 
 
+@auth_bp.route('/forgot-password', methods=['POST'])
+def forgot_password():
+    """
+    Request password reset - generates reset token and sends email
+    
+    Request Body:
+        {
+            "email": "john@example.com"
+        }
+    
+    Returns:
+        200: Password reset email sent (always returns success even if email not found for security)
+        400: Missing email
+    """
+    try:
+        data = request.get_json()
+        
+        if not data or not data.get('email'):
+            return jsonify({
+                'error': 'Email is required'
+            }), 400
+        
+        email = data['email'].strip().lower()
+        
+        # Find user by email
+        user = User.query.filter_by(email=email).first()
+        
+        # Always return success to prevent email enumeration
+        if user and user.is_active:
+            import secrets
+            from datetime import datetime, timedelta
+            
+            # Generate reset token (32 character hex string)
+            reset_token = secrets.token_urlsafe(32)
+            
+            # Store token and expiry in user record
+            user.reset_token = reset_token
+            user.reset_token_expiry = datetime.utcnow() + timedelta(hours=1)  # 1 hour expiry
+            db.session.commit()
+            
+            logger.info(f"Password reset requested for user: {user.email}")
+            
+            # Send password reset email
+            try:
+                email_service = get_email_service()
+                if email_service and email_service.enabled:
+                    # Get frontend URL from config
+                    frontend_url = current_app.config.get('FRONTEND_URL', 'https://tia-tender-document-extractor.onrender.com')
+                    reset_url = f"{frontend_url}/reset-password?token={reset_token}"
+                    
+                    email_service.send_password_reset_link_email(
+                        user_name=user.name,
+                        user_email=user.email,
+                        reset_url=reset_url
+                    )
+                    logger.info(f"Password reset email sent to {user.email}")
+                else:
+                    logger.warning(f"Email service not configured - password reset link not sent to {user.email}")
+            except Exception as e:
+                logger.error(f"Failed to send password reset email: {str(e)}")
+                # Don't fail the request if email fails
+        else:
+            logger.warning(f"Password reset requested for non-existent or inactive email: {email}")
+        
+        # Always return success message to prevent email enumeration
+        return jsonify({
+            'message': 'If an account exists with that email, a password reset link has been sent.'
+        }), 200
+        
+    except Exception as e:
+        logger.error(f"Forgot password error: {str(e)}")
+        return jsonify({'error': 'Password reset request failed'}), 500
+
+
+@auth_bp.route('/reset-password', methods=['POST'])
+def reset_password():
+    """
+    Reset password using reset token
+    
+    Request Body:
+        {
+            "token": "reset_token_from_email",
+            "new_password": "NewSecurePass123!"
+        }
+    
+    Returns:
+        200: Password reset successfully
+        400: Validation error or missing fields
+        401: Invalid or expired token
+    """
+    try:
+        from datetime import datetime
+        
+        data = request.get_json()
+        
+        if not data or not data.get('token') or not data.get('new_password'):
+            return jsonify({
+                'error': 'Reset token and new password are required'
+            }), 400
+        
+        reset_token = data['token']
+        new_password = data['new_password']
+        
+        # Validate password strength
+        is_valid, errors = validate_password_strength(new_password)
+        if not is_valid:
+            return jsonify({
+                'error': 'New password does not meet requirements',
+                'details': errors
+            }), 400
+        
+        # Find user by reset token
+        user = User.query.filter_by(reset_token=reset_token).first()
+        
+        if not user:
+            return jsonify({'error': 'Invalid or expired reset token'}), 401
+        
+        # Check if token is expired
+        if not user.reset_token_expiry or user.reset_token_expiry < datetime.utcnow():
+            # Clear expired token
+            user.reset_token = None
+            user.reset_token_expiry = None
+            db.session.commit()
+            return jsonify({'error': 'Reset token has expired. Please request a new password reset.'}), 401
+        
+        # Check if user is active
+        if not user.is_active:
+            return jsonify({'error': 'Account is not active'}), 401
+        
+        # Update password and clear reset token
+        update_user(user.id, password=new_password, must_change_password=False)
+        user.reset_token = None
+        user.reset_token_expiry = None
+        db.session.commit()
+        
+        logger.info(f"Password reset completed for user: {user.email}")
+        
+        return jsonify({
+            'message': 'Password reset successfully. You can now log in with your new password.'
+        }), 200
+        
+    except Exception as e:
+        logger.error(f"Reset password error: {str(e)}")
+        return jsonify({'error': 'Password reset failed'}), 500
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # Protected Routes (Authentication Required)
 # ─────────────────────────────────────────────────────────────────────────────

@@ -390,6 +390,152 @@ class EmailService:
         """
         
         return self.send_email(user_email, subject, html_body)
+    
+    def send_password_reset_link_email(
+        self,
+        user_name: str,
+        user_email: str,
+        reset_url: str
+    ) -> bool:
+        """
+        Send password reset link to user
+        
+        Args:
+            user_name: Name of the user
+            user_email: Email address of the user
+            reset_url: Password reset URL with token
+        
+        Returns:
+            True if sent successfully
+        """
+        subject = "Password Reset Request - TIA Solutions"
+        
+        html_body = f"""
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {{
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }}
+        .header {{
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px 10px 0 0;
+            text-align: center;
+        }}
+        .content {{
+            background: #f9f9f9;
+            padding: 30px;
+            border: 1px solid #e0e0e0;
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+        }}
+        .button {{
+            display: inline-block;
+            background: #764ba2;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin: 20px 0;
+            font-weight: bold;
+            text-align: center;
+        }}
+        .warning {{
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }}
+        .info {{
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }}
+        .footer {{
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+        }}
+        .logo {{
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }}
+        .tagline {{
+            font-size: 14px;
+            opacity: 0.9;
+        }}
+        .link-box {{
+            background: #f0f0f0;
+            padding: 10px;
+            border-radius: 4px;
+            word-break: break-all;
+            font-size: 12px;
+            margin-top: 10px;
+        }}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">TIA Solutions</div>
+        <div class="tagline">Technology Infrastructure Architects</div>
+    </div>
+    
+    <div class="content">
+        <h2>Password Reset Request</h2>
+        
+        <p>Hello {user_name},</p>
+        
+        <p>We received a request to reset your password for your Tender Extraction Portal account.</p>
+        
+        <p>Click the button below to reset your password:</p>
+        
+        <div style="text-align: center;">
+            <a href="{reset_url}" class="button">Reset Your Password</a>
+        </div>
+        
+        <div class="info">
+            <strong>🔒 Security Information:</strong><br>
+            • This link will expire in 1 hour<br>
+            • If you didn't request this reset, you can safely ignore this email<br>
+            • Your password won't change until you create a new one
+        </div>
+        
+        <p>If the button doesn't work, copy and paste this link into your browser:</p>
+        <div class="link-box">{reset_url}</div>
+        
+        <div class="warning">
+            <strong>⚠️ Didn't request this?</strong><br>
+            If you didn't request a password reset, please ignore this email or contact your administrator if you have concerns.
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>
+            <strong>TIA Solutions</strong><br>
+            Technology Infrastructure Architects<br>
+            This is an automated message. Please do not reply to this email.
+        </p>
+    </div>
+</body>
+</html>
+        """
+        
+        return self.send_email(user_email, subject, html_body)
 
 
 # Global email service instance

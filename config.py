@@ -62,6 +62,9 @@ class Config:
     CORS_ORIGINS = os.getenv('CORS_ORIGINS', 'http://localhost:3000,https://tia-tender-document-extractor.onrender.com').split(',')
     CORS_METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']
     CORS_ALLOW_HEADERS = ['Content-Type', 'Authorization', 'Accept']
+    
+    # Frontend URL for password reset links and other redirects
+    FRONTEND_URL = os.getenv('FRONTEND_URL', 'http://localhost:3000')
 
     # ── Email ─────────────────────────────────────────────────────────────────
     MAIL_SERVER = os.getenv('MAIL_SERVER')

@@ -96,6 +96,12 @@ const Login = ({ onLogin }) => {
           >
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
+          
+          <div style={{ textAlign: 'center', marginTop: '15px' }}>
+            <a href="/forgot-password" className="auth-link" style={{ fontSize: '14px' }}>
+              Forgot your password?
+            </a>
+          </div>
         </form>
 
         <div className="auth-footer">
