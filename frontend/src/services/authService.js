@@ -345,9 +345,18 @@ export const setupAuthInterceptor = () => {
         // Only redirect if not already on login page and not already redirecting
         if (window.location.pathname !== '/login' && !isRedirecting) {
           isRedirecting = true;
-          // Use relative path for SPA routing
-          window.location.pathname = '/login';
+          // Force full page redirect to login
+          window.location.href = '/login';
           // Reset flag after redirect completes
+          setTimeout(() => {
+            isRedirecting = false;
+          }, 1000);
+        }
+      }
+      return Promise.reject(error);
+    }
+  );
+};
           setTimeout(() => {
             isRedirecting = false;
           }, 1000);

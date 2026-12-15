@@ -41,9 +41,11 @@ const Navigation = ({ tenderCount }) => {
   };
 
   const handleLogout = () => {
+    // Clear auth data
     logout();
-    // Use replace to avoid back button issues
-    navigate('/login', { replace: true });
+    // Force a full page reload to login
+    // This ensures React Router state is completely reset
+    window.location.href = '/login';
   };
 
   const toggleUserMenu = () => {
