@@ -723,3 +723,184 @@
 .collapsible-title .accordion-arrow:not(.open) {
   transform: rotate(-90deg);
 }
+
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   Mobile Responsiveness
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1024px) {
+  .search-filter-bar {
+    grid-template-columns: 1fr 180px 180px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .search-filter-bar {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .search-input,
+  .filter-select {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .result-row {
+    padding: 0.875rem;
+  }
+
+  .result-header {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .result-title {
+    font-size: 1rem;
+  }
+
+  .result-badges {
+    flex-wrap: wrap;
+  }
+
+  .result-meta {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .result-details {
+    padding: 1rem;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .field-label {
+    font-size: 0.75rem;
+  }
+
+  .field-value {
+    font-size: 0.875rem;
+  }
+
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table-responsive table {
+    min-width: 500px;
+  }
+
+  .details-actions {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .details-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .assigned-user-section {
+    padding: 0.875rem;
+  }
+
+  .user-select {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .results-container {
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-size: 1.1rem;
+  }
+
+  .search-filter-bar {
+    gap: 0.5rem;
+  }
+
+  .result-row {
+    padding: 0.75rem;
+  }
+
+  .result-title {
+    font-size: 0.95rem;
+  }
+
+  .result-id {
+    font-size: 0.7rem;
+  }
+
+  .badge {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .result-meta-item {
+    font-size: 0.8rem;
+  }
+
+  .result-details {
+    padding: 0.875rem;
+  }
+
+  .field-label {
+    font-size: 0.7rem;
+  }
+
+  .field-value {
+    font-size: 0.8rem;
+  }
+
+  .btn {
+    font-size: 0.85rem;
+    padding: 0.5rem 0.875rem;
+  }
+
+  .table-responsive table {
+    min-width: 400px;
+    font-size: 0.85rem;
+  }
+
+  .table-responsive th,
+  .table-responsive td {
+    padding: 0.5rem;
+  }
+}
+
+/* Touch-friendly improvements */
+@media (hover: none) and (pointer: coarse) {
+  .result-row {
+    padding: 1rem;
+    min-height: 60px;
+  }
+
+  .btn {
+    min-height: 44px;
+    padding: 0.75rem 1rem;
+  }
+
+  .user-select,
+  .search-input input,
+  .filter-select select {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .result-item {
+    margin-bottom: 0.5rem;
+  }
+}

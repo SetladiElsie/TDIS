@@ -219,3 +219,206 @@
     align-items: flex-start;
   }
 }
+
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   Mobile Responsiveness
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .upload-container {
+    padding: 0;
+  }
+
+  .card {
+    padding: 1.25rem;
+    border-radius: 0.75rem;
+  }
+
+  .card-header h2 {
+    font-size: 1.25rem;
+  }
+
+  .card-header p {
+    font-size: 0.875rem;
+  }
+
+  .dropzone {
+    padding: 2rem 1rem;
+    min-height: 180px;
+  }
+
+  .dropzone-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .dropzone-title {
+    font-size: 1rem;
+  }
+
+  .dropzone-subtitle {
+    font-size: 0.8rem;
+  }
+
+  .dropzone-browse {
+    font-size: 0.85rem;
+  }
+
+  .file-list {
+    gap: 0.75rem;
+  }
+
+  .file-item {
+    padding: 0.875rem;
+  }
+
+  .file-info {
+    gap: 0.75rem;
+  }
+
+  .file-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.1rem;
+  }
+
+  .file-name {
+    font-size: 0.9rem;
+  }
+
+  .file-size {
+    font-size: 0.75rem;
+  }
+
+  .btn-upload {
+    padding: 0.875rem 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .progress-section {
+    padding: 1rem;
+  }
+
+  .progress-item {
+    padding: 0.875rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 1rem;
+    border-radius: 0.5rem;
+  }
+
+  .card-header h2 {
+    font-size: 1.1rem;
+  }
+
+  .card-header p {
+    font-size: 0.8rem;
+  }
+
+  .dropzone {
+    padding: 1.5rem 0.75rem;
+    min-height: 150px;
+  }
+
+  .dropzone-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .dropzone-title {
+    font-size: 0.95rem;
+  }
+
+  .dropzone-subtitle {
+    font-size: 0.75rem;
+  }
+
+  .dropzone-browse {
+    font-size: 0.8rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .file-item {
+    padding: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .file-info {
+    flex: 1 1 100%;
+    margin-bottom: 0.5rem;
+  }
+
+  .file-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .file-icon {
+    width: 2.25rem;
+    height: 2.25rem;
+    font-size: 1rem;
+  }
+
+  .file-name {
+    font-size: 0.85rem;
+  }
+
+  .file-size {
+    font-size: 0.7rem;
+  }
+
+  .btn-remove {
+    padding: 0.5rem 0.875rem;
+    font-size: 0.8rem;
+  }
+
+  .btn-upload {
+    width: 100%;
+    padding: 0.875rem;
+    font-size: 0.95rem;
+  }
+
+  .progress-section {
+    padding: 0.875rem;
+  }
+
+  .progress-item {
+    padding: 0.75rem;
+  }
+
+  .progress-filename {
+    font-size: 0.85rem;
+  }
+
+  .progress-status {
+    font-size: 0.75rem;
+  }
+}
+
+/* Touch-friendly improvements for mobile devices */
+@media (hover: none) and (pointer: coarse) {
+  .dropzone {
+    min-height: 200px;
+    padding: 2rem 1rem;
+  }
+
+  .dropzone-browse {
+    min-height: 44px;
+    padding: 0.75rem 1.5rem;
+    font-size: 16px;
+  }
+
+  .btn-remove,
+  .btn-upload {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .file-item {
+    min-height: 60px;
+  }
+}

@@ -2,22 +2,30 @@
    Authentication Styles (Login/Register)
    ======================================================================== */
 
+/* Ensure proper box-sizing for all elements */
+.auth-container *,
+.auth-container *::before,
+.auth-container *::after {
+  box-sizing: border-box;
+}
+
 .auth-container {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  padding: 1rem;
+  padding: 1.5rem;
+  width: 100%;
 }
 
 .auth-card {
   background: white;
-  border-radius: 12px;
+  border-radius: 16px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-  max-width: 380px;
+  max-width: 420px;
   width: 100%;
-  padding: 1.5rem 2rem;
+  padding: 2.5rem;
   animation: slideUp 0.4s ease-out;
 }
 
@@ -34,61 +42,64 @@
 
 .auth-header {
   text-align: center;
-  margin-bottom: 1rem;
+  margin-bottom: 2rem;
 }
 
 .auth-header .brand-mark {
-  width: 40px;
-  height: 40px;
+  width: 60px;
+  height: 60px;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
-  font-size: 1.25rem;
+  font-size: 1.75rem;
   font-weight: bold;
-  border-radius: 10px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 0.5rem;
+  margin: 0 auto 1rem;
   box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
 }
 
 .auth-title {
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-size: 1.75rem;
+  font-weight: 700;
   color: #1a202c;
-  margin: 0 0 0.25rem;
+  margin: 0 0 0.5rem;
+  line-height: 1.2;
 }
 
 .auth-subtitle {
   color: #718096;
-  font-size: 0.8rem;
+  font-size: 1rem;
   margin: 0;
+  line-height: 1.5;
 }
 
 .auth-form {
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
 }
 
 .auth-form .form-group {
-  margin-bottom: 0.75rem;
+  margin-bottom: 1.25rem;
 }
 
 .auth-form label {
   display: block;
-  font-weight: 500;
+  font-weight: 600;
   color: #2d3748;
-  margin-bottom: 0.25rem;
-  font-size: 0.8rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
 }
 
 .auth-form .form-control {
   width: 100%;
-  padding: 0.5rem 0.75rem;
+  padding: 0.875rem 1rem;
   border: 2px solid #e2e8f0;
-  border-radius: 6px;
-  font-size: 0.875rem;
+  border-radius: 8px;
+  font-size: 1rem;
   transition: all 0.2s;
   box-sizing: border-box;
+  font-family: inherit;
 }
 
 .auth-form .form-control:focus {
@@ -113,10 +124,14 @@
   background: none;
   border: none;
   cursor: pointer;
-  font-size: 1.25rem;
-  padding: 0.25rem;
+  font-size: 1.5rem;
+  padding: 0.5rem;
   opacity: 0.6;
   transition: opacity 0.2s;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .password-toggle:hover {
@@ -125,20 +140,21 @@
 
 .btn-block {
   width: 100%;
-  margin-top: 0.25rem;
+  margin-top: 0.5rem;
 }
 
 .btn-primary {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
   border: none;
-  padding: 0.625rem 1rem;
-  border-radius: 6px;
-  font-size: 0.875rem;
+  padding: 0.875rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s;
   box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  font-family: inherit;
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -157,14 +173,15 @@
 
 .auth-footer {
   text-align: center;
-  padding-top: 1rem;
+  padding-top: 1.5rem;
   border-top: 1px solid #e2e8f0;
 }
 
 .auth-footer .text-muted {
   color: #718096;
-  font-size: 0.8rem;
-  margin: 0;
+  font-size: 0.95rem;
+  margin: 0.5rem 0;
+  line-height: 1.6;
 }
 
 .auth-link {
@@ -180,10 +197,14 @@
 }
 
 .alert {
-  padding: 0.625rem 0.75rem;
-  border-radius: 6px;
-  margin-bottom: 0.75rem;
-  font-size: 0.8rem;
+  padding: 0.875rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
 }
 
 .alert-danger {
@@ -192,41 +213,101 @@
   border: 1px solid #feb2b2;
 }
 
+.alert-success {
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+
 .error-list {
-  margin: 0.5rem 0 0 1.25rem;
+  margin: 0.75rem 0 0 1.5rem;
   padding: 0;
+  font-size: 0.9rem;
 }
 
 .error-list li {
-  margin: 0.25rem 0;
+  margin: 0.4rem 0;
 }
 
 .form-text {
   display: block;
-  margin-top: 0.25rem;
-  font-size: 0.75rem;
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: #718096;
+  line-height: 1.4;
+}
+
+.text-muted {
+  color: #718096;
 }
 
 .mt-2 {
   margin-top: 0.5rem;
 }
 
-/* Responsive */
+/* Mobile Optimization */
 @media (max-width: 640px) {
   .auth-container {
     padding: 1rem;
+    align-items: flex-start;
+    padding-top: 2rem;
   }
 
   .auth-card {
     padding: 2rem 1.5rem;
+    border-radius: 12px;
+  }
+
+  .auth-header .brand-mark {
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
   }
 
   .auth-title {
-    font-size: 1.25rem;
+    font-size: 1.5rem;
   }
 
   .auth-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .auth-form label {
+    font-size: 0.9rem;
+  }
+
+  .auth-form .form-control {
+    font-size: 16px; /* Prevents zoom on iOS */
+    padding: 0.75rem 0.875rem;
+  }
+
+  .btn-primary {
+    padding: 0.875rem 1.25rem;
+    font-size: 1rem;
+  }
+
+  .auth-footer .text-muted {
     font-size: 0.875rem;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 375px) {
+  .auth-container {
+    padding: 0.75rem;
+    padding-top: 1.5rem;
+  }
+
+  .auth-card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .auth-title {
+    font-size: 1.35rem;
+  }
+
+  .auth-subtitle {
+    font-size: 0.85rem;
   }
 }
 
